@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Coca-Cola Creations: Halloween — A Halloween Worth Collecting</title>
+  <meta name="description" content="Coca-Cola Creations: Halloween — a limited-edition seasonal trio. Phantom Vanilla, Midnight Marmalade, Witch's Potion. A self-initiated concept campaign." />
+
+  <!-- Fonts: display + body kept as CSS variables (one-line swap in style.css) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css?v=p14" />
+
+  <!-- FOUC-safe: only arm motion initial-states when motion is wanted.
+       If JS/CDN fails, .js-motion stays off (main.js also strips it) so all
+       content renders visible. Runs before paint to avoid a flash. -->
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-motion");
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ============================================================= -->
+  <!-- 1. HERO — "cliff assembly"                                    -->
+  <!-- ============================================================= -->
+  <header class="hero" id="hero">
+    <!-- WEBGL-HERO-HOOK: a future Three.js/WebGL canvas hero could mount here,
+         replacing the .hero__sky/.hero__ledge plates + .hero__cans. Keep this
+         layered-plate version as the no-WebGL baseline. -->
+    <!-- Three-layer parallax: sky plate (slow) -> rock ledge cutout (mid) -> cans (fast) -->
+    <div class="hero__sky"   data-parallax="sky"   aria-hidden="true"></div>
+    <div class="hero__ledge" data-parallax="ledge" aria-hidden="true"></div>
+
+    <!-- Ground fog rolling across the ledge: two wisps at different speeds.
+         Masked to the lower scene; above the cans, below the headline. -->
+    <div class="hero__fog" aria-hidden="true">
+      <span class="hero__fog-layer hero__fog-layer--back"></span>
+      <span class="hero__fog-layer hero__fog-layer--front"></span>
+    </div>
+
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <!-- Cans composited on the ledge. Rise + settle on load (Phase 2). -->
+    <div class="hero__cans" aria-hidden="true">
+      <!-- Moonlight-cast ground shadows (painted first -> behind the cans) -->
+      <span class="hero__can-shadow hero__can-shadow--vanilla"></span>
+      <span class="hero__can-shadow hero__can-shadow--marmalade"></span>
+      <span class="hero__can-shadow hero__can-shadow--potion"></span>
+      <img class="hero__can hero__can--vanilla"   data-parallax="can" src="assets/can-vanilla.png"   alt="" />
+      <img class="hero__can hero__can--marmalade" data-parallax="can" src="assets/can-marmalade.png" alt="" />
+      <img class="hero__can hero__can--potion"    data-parallax="can" src="assets/can-potion.png"    alt="" />
+    </div>
+
+    <!-- Falling-leaf parallax (populated by main.js initLeaves) -->
+    <div class="section-leaves" data-leaves="10" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <img class="hero__eyebrow" src="assets/logo-halloween.png" alt="Halloween — Limited Edition" />
+      <!-- COPY: hero headline (placeholder) -->
+      <h1 class="hero__title">A Halloween<br />Worth Collecting</h1>
+    </div>
+
+    <a class="scroll-cue" href="#concept" aria-label="Scroll to begin">
+      <span class="scroll-cue__label">Scroll</span>
+      <span class="scroll-cue__thread" aria-hidden="true">
+        <span class="scroll-cue__silk"></span>
+        <span class="scroll-cue__spider"></span>
+      </span>
+    </a>
+  </header>
+
+  <main>
+
+    <!-- ============================================================= -->
+    <!-- 2. CONCEPT BEAT                                               -->
+    <!-- ============================================================= -->
+    <section class="beat" id="concept">
+      <div class="beat__inner">
+        <img class="beat__lockup" src="assets/logo-creations.png" alt="Coca-Cola Creations" />
+        <!-- COPY: concept line (placeholder) -->
+        <p class="beat__line">This season,<br><em>the dark</em> has a flavor.</p>
+      </div>
+    </section>
+
+    <!-- Black bridge: beat → vanilla. Prevents any sub-pixel gap. -->
+    <div class="section-bridge" aria-hidden="true"></div>
+
+    <!-- ============================================================= -->
+    <!-- 3. PHANTOM VANILLA                                            -->
+    <!-- ============================================================= -->
+    <section class="flavor flavor--vanilla" id="vanilla" data-flavor="vanilla">
+      <canvas class="flavor__particles" data-particles="vanilla" aria-hidden="true"></canvas>
+
+      <img class="flavor__web" src="assets/vanilla-web.svg" alt="" aria-hidden="true" />
+
+      <div class="flavor__thread" aria-hidden="true">
+        <span class="flavor__thread-line"></span>
+        <img class="flavor__spider" src="assets/vanilla-spider.svg" alt="" />
+      </div>
+
+      <img class="flavor__graphic" src="assets/vanilla-graphic.svg" alt="" aria-hidden="true" />
+
+      <div class="flavor__stage">
+        <img class="flavor__can" src="assets/can-vanilla.png" alt="Phantom Vanilla can" />
+      </div>
+
+      <div class="flavor__content">
+        <img class="flavor__seal" src="assets/vanilla-creations.svg" alt="" aria-hidden="true" />
+        <p class="flavor__eyebrow">Creations No. 01</p>
+        <h2 class="flavor__name">Phantom<br />Vanilla</h2>
+        <!-- COPY: flavor line (placeholder) -->
+        <p class="flavor__copy">A creamy haunting that lingers on the tongue.</p>
+      </div>
+      <!-- drip removed -->
+    </section>
+
+    <!-- Black bridge: vanilla → marmalade -->
+    <div class="section-bridge" aria-hidden="true"></div>
+
+    <!-- ============================================================= -->
+    <!-- 4. MIDNIGHT MARMALADE                                         -->
+    <!-- ============================================================= -->
+    <section class="flavor flavor--marmalade" id="marmalade" data-flavor="marmalade">
+      <canvas class="flavor__particles" data-particles="marmalade" aria-hidden="true"></canvas>
+
+      <img class="flavor__web" src="assets/marmalade-web.svg" alt="" aria-hidden="true" />
+
+      <div class="flavor__thread" aria-hidden="true">
+        <span class="flavor__thread-line"></span>
+        <img class="flavor__spider" src="assets/marmalade-spider.svg" alt="" />
+      </div>
+
+      <img class="flavor__graphic" src="assets/marmalade-graphic.svg" alt="" aria-hidden="true" />
+
+      <div class="flavor__stage">
+        <img class="flavor__can" src="assets/can-marmalade.png" alt="Midnight Marmalade can" />
+      </div>
+
+      <div class="flavor__content">
+        <img class="flavor__seal" src="assets/marmalade-creations.svg" alt="" aria-hidden="true" />
+        <p class="flavor__eyebrow">Creations No. 02</p>
+        <h2 class="flavor__name">Midnight<br />Marmalade</h2>
+        <!-- COPY: flavor line (placeholder) -->
+        <p class="flavor__copy">Bittersweet orange, brewed long after dark.</p>
+      </div>
+      <!-- drip removed -->
+    </section>
+
+    <!-- Black bridge: marmalade → potion -->
+    <div class="section-bridge" aria-hidden="true"></div>
+
+    <!-- ============================================================= -->
+    <!-- 5. WITCH'S POTION                                             -->
+    <!-- ============================================================= -->
+    <section class="flavor flavor--potion" id="potion" data-flavor="potion">
+      <canvas class="flavor__particles" data-particles="potion" aria-hidden="true"></canvas>
+
+      <img class="flavor__web" src="assets/potion-web.svg" alt="" aria-hidden="true" />
+
+      <div class="flavor__thread" aria-hidden="true">
+        <span class="flavor__thread-line"></span>
+        <img class="flavor__spider" src="assets/potion-spider.svg" alt="" />
+      </div>
+
+      <img class="flavor__graphic" src="assets/potion-graphic.svg" alt="" aria-hidden="true" />
+
+      <div class="flavor__stage">
+        <img class="flavor__can" src="assets/can-potion.png" alt="Witch's Potion can" />
+      </div>
+
+      <div class="flavor__content">
+        <img class="flavor__seal" src="assets/potion-creations.svg" alt="" aria-hidden="true" />
+        <p class="flavor__eyebrow">Creations No. 03</p>
+        <h2 class="flavor__name">Witch's<br />Potion</h2>
+        <!-- COPY: flavor line (placeholder) -->
+        <p class="flavor__copy">One sip and the spell is already cast.</p>
+      </div>
+      <!-- drip removed -->
+    </section>
+
+    <!-- Black bridge: potion → film -->
+    <div class="section-bridge" aria-hidden="true"></div>
+
+    <!-- ============================================================= -->
+    <!-- 6. ANNOUNCEMENT FILM                                          -->
+    <!-- ============================================================= -->
+    <section class="film" id="film">
+      <div class="section-leaves" data-leaves="6" aria-hidden="true"></div>
+      <div class="film__stage">
+        <!-- Lazy: source injected on demand (Phase 2 / click). No autoplay-load. -->
+        <video class="film__video"
+               playsinline
+               muted
+               preload="none"
+               poster="assets/video-poster.png"
+               data-src="assets/announcement.mp4"></video>
+
+        <button class="film__play" type="button" aria-label="Play announcement film">
+          <span class="film__play-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+      <!-- COPY: film caption (placeholder) -->
+      <p class="film__caption">Fifteen seconds. Watch the season rise.</p>
+    </section>
+
+    <div class="section-bridge" aria-hidden="true"></div>
+
+    <!-- ============================================================= -->
+    <!-- 7. PAYOFF — "Collect all three"                              -->
+    <!-- ============================================================= -->
+    <section class="payoff" id="payoff">
+      <div class="payoff__glow" aria-hidden="true"></div>
+      <div class="section-leaves" data-leaves="5" aria-hidden="true"></div>
+      <div class="payoff__cans" aria-hidden="true">
+        <img class="payoff__can payoff__can--vanilla"   src="assets/can-vanilla.png"   alt="" />
+        <img class="payoff__can payoff__can--marmalade" src="assets/can-marmalade.png" alt="" />
+        <img class="payoff__can payoff__can--potion"    src="assets/can-potion.png"    alt="" />
+      </div>
+      <div class="payoff__content">
+        <!-- COPY: closing line (placeholder) -->
+        <h2 class="payoff__title">Collect<br />All Three</h2>
+        <ul class="payoff__list">
+          <li>Phantom Vanilla</li>
+          <li>Midnight Marmalade</li>
+          <li>Witch's Potion</li>
+        </ul>
+        <!-- COPY: closing subline (placeholder) -->
+        <p class="payoff__sub">Before the season disappears.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================= -->
+  <!-- 8. FOOTER                                                     -->
+  <!-- ============================================================= -->
+  <footer class="footer">
+    <img class="footer__logo" src="assets/logo-cocacola.png" alt="Coca-Cola" />
+    <p class="footer__signoff">Coca-Cola Creations — Halloween Limited Edition</p>
+    <a class="footer__back" href="https://aakrist-a.com/work/halloween-cocacola">← Back to portfolio</a>
+    <p class="footer__disclaimer">
+      Self-initiated concept project. Not affiliated with, endorsed by, or
+      produced for The Coca-Cola Company. All marks belong to their respective owners.
+    </p>
+  </footer>
+
+  <!-- ============================================================= -->
+  <!-- SCRIPTS — deferred + ordered: lenis -> gsap -> ScrollTrigger  -->
+  <!-- -> main.js. main.js no-ops motion under reduced-motion / if   -->
+  <!-- a CDN fails.                                                  -->
+  <!-- ============================================================= -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="js/main.js?v=p14"></script>
+</body>
+</html>

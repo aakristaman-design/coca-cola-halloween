@@ -1,0 +1,13 @@
+# Unused reference assets (too large / not deployed)
+assets/bg-vanilla.png
+assets/bg-marmalade.png
+assets/bg-potion.png
+assets/bg-without-ledge.png
+assets/vanilla-drip.svg
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Vercel local config cache
+.vercel/cache
