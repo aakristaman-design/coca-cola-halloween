@@ -796,6 +796,34 @@ h1, h2 {
 }
 
 /* =================================================================
+   MAX-WIDTH CAP — screens wider than 1600px
+   Full-bleed sections (hero, flavor, film) keep their backgrounds
+   edge-to-edge; only the content column is capped at 1600px.
+   Dark/near-black sections (beat, payoff, footer) are capped whole.
+   ================================================================= */
+@media (min-width: 1600px) {
+  /* Hero: content column already capped — bump to 1600px */
+  .hero__content { max-width: 1600px; }
+
+  /* Beat, payoff, footer: cap and centre the whole section */
+  .beat,
+  .payoff,
+  footer { max-width: 1600px; margin-inline: auto; }
+
+  /* Flavor: background stays full-bleed; side padding expands so the
+     two-column layout never exceeds 1600px of usable content width.
+     Formula: max(base 130px, half the viewport overhang) */
+  .flavor {
+    padding-inline: max(130px, calc((100vw - 1600px) / 2));
+  }
+
+  /* Film: same treatment — background edge-to-edge, content capped */
+  .film {
+    padding-inline: max(80px, calc((100vw - 1600px) / 2));
+  }
+}
+
+/* =================================================================
    REDUCED MOTION
    Phase 1 is already static; this is the contract Phase 2 honours:
    no parallax, no particle canvases, content fully visible.
